@@ -19,7 +19,7 @@ contract UserAccountInterface is ERC725, Signer {
      * @param newOwner an ERC1271 contract
      */
     function recoverAccount(address newOwner) external;
-    
+
     /**
      * @notice Changes permission of actors from calling other contracts.
      * @param _actorsEnabled enable switch of actors
@@ -43,7 +43,7 @@ contract UserAccountInterface is ERC725, Signer {
      * @param newOwner address of externally owned account or ERC1271 contract to control this account
      */
     function changeOwner(address newOwner) external;
-        
+
     /**
      * @notice calls another contract
      * @param _to destination of call
