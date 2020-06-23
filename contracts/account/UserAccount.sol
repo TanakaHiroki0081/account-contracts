@@ -12,7 +12,6 @@ contract UserAccount is UserAccountInterface, AccountGasAbstract {
     string internal constant ERR_BAD_PARAMETER = "Bad parameter";
     string internal constant ERR_UNAUTHORIZED = "Unauthorized";
     string internal constant ERR_CREATE_FAILED = "Contract creation failed";
-    mapping(bytes32 => bytes) store;
 
     address public owner;
     address public recovery;
@@ -74,19 +73,6 @@ contract UserAccount is UserAccountInterface, AccountGasAbstract {
         owner = newOwner;
         actor = address(0);
     }
-    
-    /**
-     * @notice Add public data to account. Can only be called by management. ERC725 interface.
-     * @param _key identifier
-     * @param _value data
-     */
-    function setData(bytes32 _key, bytes calldata _value)
-        external
-        management
-    {
-        store[_key] = _value;
-        emit DataChanged(_key, _value);
-    }
 
     /**
      * @notice Changes actor contract
@@ -112,7 +98,7 @@ contract UserAccount is UserAccountInterface, AccountGasAbstract {
     }
 
     /**
-     * @notice ERC725 universal execute interface
+     * @notice
      * @param _execData data to be executed in this contract
      * @return success status and return data
      */
@@ -202,19 +188,6 @@ contract UserAccount is UserAccountInterface, AccountGasAbstract {
     {
         (createdContract) = _create2(_value, _code, _salt);
         require(isContract(createdContract), ERR_CREATE_FAILED);
-    }
-
-    /**
-     * @notice Reads data set in this account. ERC725 interface.
-     * @param _key identifier
-     * @return data
-     */
-    function getData(bytes32 _key)
-        external
-        view
-        returns (bytes memory _value)
-    {
-        return store[_key];
     }
 
     /**
